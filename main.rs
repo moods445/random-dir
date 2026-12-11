@@ -25,7 +25,8 @@ extern "C" {
 
 #[cfg(windows)]
 extern "C" {
-    fn localtime_s(result: *mut Tm, time: *const i64) -> i32;
+    // MSVC 的 `localtime_s` 是内联函数，真正导出的符号是 `_localtime64_s`。
+    fn _localtime64_s(result: *mut Tm, time: *const i64) -> i32;
 }
 
 /// 把 Unix 时间戳（秒）转换为本地时间。
@@ -53,7 +54,7 @@ fn local_time(secs: i64) -> Option<Tm> {
         }
         #[cfg(windows)]
         {
-            if localtime_s(&mut tm, &secs) != 0 {
+            if _localtime64_s(&mut tm, &secs) != 0 {
                 return None;
             }
         }
