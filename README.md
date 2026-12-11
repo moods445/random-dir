@@ -33,7 +33,7 @@ BIN_DIR=/usr/local/bin VERSION=v1 curl -fsSL https://raw.githubusercontent.com/m
 
 ```sh
 random-dir            # 在当前目录创建 20261211-143216
-random-dir --version  # 打印 random-dir v1
+random-dir --version  # 打印 random-dir v1.01
 ```
 
 ## 手动下载

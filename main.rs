@@ -2,7 +2,7 @@ use std::fs;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// 内置版本号。
-const VERSION: &str = "v1";
+const VERSION: &str = "v1.01";
 
 /// C 标准库 `struct tm` 中 POSIX 规定的 9 个 `int` 字段。
 #[repr(C)]
