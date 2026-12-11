@@ -26,14 +26,14 @@ irm https://raw.githubusercontent.com/moods445/random-dir/main/install.ps1 | iex
 | `VERSION` | 指定版本号 | `latest` |
 
 ```sh
-BIN_DIR=/usr/local/bin VERSION=v1 curl -fsSL https://raw.githubusercontent.com/moods445/random-dir/main/install.sh | sh
+BIN_DIR=/usr/local/bin VERSION=v1.02 curl -fsSL https://raw.githubusercontent.com/moods445/random-dir/main/install.sh | sh
 ```
 
 ## 使用
 
 ```sh
 random-dir            # 在当前目录创建 rd-20261211-143216
-random-dir --version  # 打印 random-dir v1.01
+random-dir --version  # 打印 random-dir v1.02
 ```
 
 ## 手动下载
