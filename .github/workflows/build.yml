@@ -3,10 +3,8 @@ name: build
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
-
-env:
-  VERSION: v1
 
 jobs:
   build:
@@ -16,13 +14,18 @@ jobs:
         include:
           - os: ubuntu-latest
             platform: linux
+            target: x86_64-unknown-linux-gnu
             bin: random-dir
+            asset: random-dir-linux
           - os: macos-latest
             platform: macos
             bin: random-dir
+            asset: random-dir-macos
           - os: windows-latest
             platform: windows
+            target: x86_64-pc-windows-msvc
             bin: random-dir.exe
+            asset: random-dir-windows.exe
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -31,17 +34,52 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Build
-        run: rustc -O main.rs -o ${{ matrix.bin }}
+        if: matrix.platform != 'macos'
+        run: rustc -O --target ${{ matrix.target }} main.rs -o ${{ matrix.bin }}
+
+      # macOS 合并 Intel 与 Apple Silicon 两个架构，产出通用二进制。
+      - name: Build universal binary (macOS)
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          rustc -O --target aarch64-apple-darwin main.rs -o random-dir-arm64
+          rustc -O --target x86_64-apple-darwin main.rs -o random-dir-x86_64
+          lipo -create -output random-dir random-dir-arm64 random-dir-x86_64
 
       - name: Run
         shell: bash
         run: |
+          ./${{ matrix.bin }} --version
           ./${{ matrix.bin }}
           dir=$(ls -d 20??????-??????)
           echo "created: $dir"
           test -d "$dir"
 
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp ${{ matrix.bin }} dist/${{ matrix.asset }}
+
       - uses: actions/upload-artifact@v4
         with:
-          name: random-dir-${{ env.VERSION }}-${{ matrix.platform }}
-          path: ${{ matrix.bin }}
+          name: random-dir-${{ matrix.platform }}
+          path: dist/${{ matrix.asset }}
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: random-dir-*
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

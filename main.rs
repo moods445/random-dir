@@ -1,6 +1,9 @@
 use std::fs;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+/// 内置版本号。
+const VERSION: &str = "v1";
+
 /// C 标准库 `struct tm` 中 POSIX 规定的 9 个 `int` 字段。
 #[repr(C)]
 struct Tm {
@@ -60,6 +63,14 @@ fn local_time(secs: i64) -> Option<Tm> {
 }
 
 fn main() -> std::io::Result<()> {
+    // `random-dir --version` / `-V` 只打印版本号，不创建目录。
+    if let Some(arg) = std::env::args().nth(1) {
+        if arg == "--version" || arg == "-V" {
+            println!("random-dir {VERSION}");
+            return Ok(());
+        }
+    }
+
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("系统时间早于 Unix 纪元")
