@@ -1,0 +1,47 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  VERSION: v1
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+            bin: random-dir
+          - os: macos-latest
+            platform: macos
+            bin: random-dir
+          - os: windows-latest
+            platform: windows
+            bin: random-dir.exe
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build
+        run: rustc -O main.rs -o ${{ matrix.bin }}
+
+      - name: Run
+        shell: bash
+        run: |
+          ./${{ matrix.bin }}
+          dir=$(ls -d 20??????-??????)
+          echo "created: $dir"
+          test -d "$dir"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: random-dir-${{ env.VERSION }}-${{ matrix.platform }}
+          path: ${{ matrix.bin }}

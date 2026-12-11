@@ -1,0 +1,10 @@
+# 编译产物
+/random-dir
+/random-dir.exe
+*.pdb
+target/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
