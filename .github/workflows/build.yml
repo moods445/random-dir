@@ -52,7 +52,7 @@ jobs:
         run: |
           ./${{ matrix.bin }} --version
           ./${{ matrix.bin }}
-          dir=$(ls -d 20??????-??????)
+          dir=$(ls -d rd-20??????-??????)
           echo "created: $dir"
           test -d "$dir"
 

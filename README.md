@@ -1,6 +1,6 @@
 # random-dir
 
-在当前目录创建一个以当前时间命名的文件夹，格式为 `yyyyMMdd-HHmmss`，例如 `20261211-143216`。
+在当前目录创建一个以当前时间命名的文件夹，格式为 `rd-yyyyMMdd-HHmmss`，例如 `rd-20261211-143216`。
 
 ## 一键安装
 
@@ -32,7 +32,7 @@ BIN_DIR=/usr/local/bin VERSION=v1 curl -fsSL https://raw.githubusercontent.com/m
 ## 使用
 
 ```sh
-random-dir            # 在当前目录创建 20261211-143216
+random-dir            # 在当前目录创建 rd-20261211-143216
 random-dir --version  # 打印 random-dir v1.01
 ```
 

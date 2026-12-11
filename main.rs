@@ -80,7 +80,7 @@ fn main() -> std::io::Result<()> {
     let tm = local_time(secs).expect("无法转换本地时间");
 
     let name = format!(
-        "{:04}{:02}{:02}-{:02}{:02}{:02}",
+        "rd-{:04}{:02}{:02}-{:02}{:02}{:02}",
         tm.tm_year + 1900,
         tm.tm_mon + 1,
         tm.tm_mday,
